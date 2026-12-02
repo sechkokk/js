@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript — 35 задач</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#5D593C;--sage:#78866a;--sage-d:#59694d;--rose:#904d49;--blush:#D29E9E;--cream:#faf7f2;--ink:#3b3a2c;--muted:#7a7966}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--ink);position:relative;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:0;opacity:.55;pointer-events:none}
+body::before{width:560px;height:560px;left:-160px;top:-100px;background:#ecc9c6}
+body::after{width:600px;height:600px;right:-180px;bottom:-140px;background:#d3dcc1}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 24px 90px}
+
+/* шапка */
+.hero{text-align:center;padding:80px 0 40px}
+.eyebrow{font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--rose);margin-bottom:16px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(42px,7vw,84px);color:var(--olive);line-height:1}
+.hero h1 em{color:var(--rose);font-weight:500}
+.hero p{max-width:560px;margin:18px auto 0;color:var(--muted);line-height:1.8;font-size:15px}
+
+/* навигация */
+nav{position:sticky;top:12px;z-index:50;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px auto 56px;padding:10px;max-width:880px;
+  border-radius:999px;background:rgba(255,255,255,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #fff;box-shadow:0 14px 30px -18px rgba(93,89,60,.5)}
+nav a{font-size:13px;text-decoration:none;color:var(--olive);padding:8px 16px;border-radius:999px;transition:.3s}
+nav a:hover{background:var(--sage);color:#fff}
+
+/* секции */
+.sec{margin-bottom:70px}
+.sec-head{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.sec-ico{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;font-size:28px;
+  background:radial-gradient(circle at 30% 30%,#fff,#f0d9d4);box-shadow:0 14px 26px -12px rgba(144,77,73,.5)}
+.sec-head h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,4vw,44px);color:var(--olive);line-height:1}
+.sec-head small{display:block;font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin-top:6px;font-weight:400}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+
+/* карточка */
+.card{position:relative;padding:28px;border-radius:28px;display:flex;flex-direction:column;
+  background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,255,255,.42));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #fff;
+  box-shadow:0 30px 50px -30px rgba(93,89,60,.45),inset 0 1px 0 #fff;transition:transform .35s,box-shadow .35s;
+  opacity:0;transform:translateY(30px)}
+.card.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease,box-shadow .35s}
+.card.in:hover{transform:translateY(-6px);box-shadow:0 44px 60px -30px rgba(93,89,60,.55),inset 0 1px 0 #fff}
+.card-top{display:flex;align-items:flex-start;gap:16px;margin-bottom:14px}
+.num{flex:none;font-family:'Cormorant Garamond',serif;font-size:46px;line-height:.9;color:var(--blush);font-weight:600}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--olive);line-height:1.15}
+.card .desc{font-size:13.5px;line-height:1.75;color:var(--muted);margin-bottom:16px}
+.card .desc code{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(120,134,106,.14);color:var(--sage-d);padding:2px 6px;border-radius:6px}
+
+/* код */
+.code{position:relative;border-radius:16px;background:#2f3327;padding:18px 18px 16px;margin-bottom:16px;overflow-x:auto}
+.code pre{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;color:#ece6d2;white-space:pre;tab-size:2}
+.code .k{color:#e9a6a1}.code .f{color:#b9cf9f}.code .c{color:#8b8f78;font-style:italic}.code .n{color:#e7c98a}
+.copy{position:absolute;right:10px;top:10px;font-family:inherit;font-size:11px;cursor:pointer;color:#ece6d2;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;transition:.3s}
+.copy:hover{background:var(--sage)}
+
+/* результаты */
+.res{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.65);border:1px solid rgba(120,134,106,.2)}
+.row .call{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--olive);word-break:break-word}
+.row .arrow{color:var(--sage)}
+.row .val{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:var(--rose);word-break:break-word}
+.row .val.bool-t{color:#3f7d3c}.row .val.bool-f{color:#b04545}
+.row .log{flex-basis:100%;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--sage-d);padding-left:10px;border-left:2px solid var(--blush)}
+.row .err{color:#b04545}
+
+/* своя проверка */
+.try{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.try input{flex:1;min-width:180px;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:11px 14px;border-radius:12px;border:1px solid rgba(120,134,106,.35);background:rgba(255,255,255,.8);color:var(--ink);outline:none;transition:.3s}
+.try input:focus{border-color:var(--sage);box-shadow:0 0 0 4px rgba(120,134,106,.15)}
+.try button{font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;color:#fff;background:var(--sage);border:none;padding:11px 20px;border-radius:12px;transition:.3s}
+.try button:hover{background:var(--sage-d)}
+.try-out{flex-basis:100%;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--rose);min-height:0}
+.try-out:not(:empty){padding:4px 2px 0}
+
+footer{text-align:center;color:var(--sage-d);font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic;padding:30px 0 0}
+
+@media(max-width:900px){.grid{grid-template-columns:1fr}nav{border-radius:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">JavaScript · практика</div>
+    <h1>35 задач<br><em>с решениями</em></h1>
+    <p>Числа, строки, булевы значения, объекты, массивы, <b>forEach</b> и <b>map</b>. Код в каждой карточке настоящий: он запускается прямо на странице, а в поле внизу можно проверить свой вызов.</p>
+  </header>
+
+  <nav id="nav"></nav>
+  <main id="app"></main>
+
+  <footer>Код — это тоже ремесло ✿</footer>
+</div>
+
+<script>
+/* ================= ДАННЫЕ: 35 ЗАДАЧ ================= */
+const SECTIONS = [
+
+{ id:'numbers', ico:'🔢', title:'Числа', tasks:[
+ { title:'Сложение трёх чисел',
+   desc:'Функция <code>sumThree(a, b, c)</code> принимает три числа и возвращает их сумму.',
+   code:`function sumThree(a, b, c) {
+  return a + b + c;
+}`,
+   demos:['sumThree(1, 2, 3)','sumThree(10, -4, 0.5)'] },
+
+ { title:'Проверка на отрицательное число',
+   desc:'<code>isNegative(num)</code> возвращает <code>true</code>, если число отрицательное, иначе <code>false</code>.',
+   code:`function isNegative(num) {
+  return num < 0;
+}`,
+   demos:['isNegative(-5)','isNegative(7)','isNegative(0)'] },
+
+ { title:'Умножение чисел',
+   desc:'<code>multiply(a, b)</code> возвращает произведение двух чисел.',
+   code:`function multiply(a, b) {
+  return a * b;
+}`,
+   demos:['multiply(6, 7)','multiply(-3, 4)'] },
+
+ { title:'Определение целого числа',
+   desc:'<code>isInteger(num)</code> проверяет, является ли число целым.',
+   code:`function isInteger(num) {
+  return Number.isInteger(num);
+}`,
+   demos:['isInteger(5)','isInteger(5.5)','isInteger(-2)'] },
+
+ { title:'Подсчёт процента',
+   desc:'<code>percentage(total, percent)</code> вычисляет, сколько составляет <code>percent</code> процентов от числа <code>total</code>.',
+   code:`function percentage(total, percent) {
+  return total * percent / 100;
+}`,
+   demos:['percentage(200, 15)','percentage(50, 10)'] }
+]},
+
+{ id:'strings', ico:'🔤', title:'Строки', tasks:[
+ { title:'Последний символ строки',
+   desc:'<code>lastChar(str)</code> возвращает последний символ строки.',
+   code:`function lastChar(str) {
+  return str[str.length - 1];
+}`,
+   demos:["lastChar('Привет')","lastChar('цветок')"] },
+
+ { title:'Преобразование в нижний регистр',
+   desc:'<code>toLower(str)</code> возвращает строку в нижнем регистре.',
+   code:`function toLower(str) {
+  return str.toLowerCase();
+}`,
+   demos:["toLower('ПРИВЕТ Мир')","toLower('Garden WONDERS')"] },
+
+ { title:'Проверка вхождения подстроки',
+   desc:'<code>contains(str, subStr)</code> проверяет, содержит ли строка <code>str</code> подстроку <code>subStr</code>.',
+   code:`function contains(str, subStr) {
+  return str.includes(subStr);
+}`,
+   demos:["contains('Garden Wonders', 'Wonder')","contains('Garden', 'rose')"] },
+
+ { title:'Удвоение строки',
+   desc:'<code>repeatTwice(str)</code> возвращает строку, повторённую дважды.',
+   code:`function repeatTwice(str) {
+  return str + str;
+}`,
+   demos:["repeatTwice('ля-')","repeatTwice('abc')"] },
+
+ { title:'Удаление пробелов по краям',
+   desc:'<code>trimSpaces(str)</code> удаляет пробелы в начале и в конце строки.',
+   code:`function trimSpaces(str) {
+  return str.trim();
+}`,
+   demos:["trimSpaces('   привет   ')","trimSpaces('  a b  ')"] }
+]},
+
+{ id:'booleans', ico:'⚖️', title:'Булевы значения', tasks:[
+ { title:'Логическое «И НЕ»',
+   desc:'<code>andNot(a, b)</code> возвращает результат операции «И-НЕ»: она ложна только когда оба значения истинны.',
+   code:`function andNot(a, b) {
+  return !(a && b);
+}`,
+   demos:['andNot(true, true)','andNot(true, false)','andNot(false, false)'] },
+
+ { title:'Проверка значения',
+   desc:'<code>isTrue(value)</code> возвращает <code>true</code>, только если передано булево значение <code>true</code>.',
+   code:`function isTrue(value) {
+  return value === true;
+}`,
+   demos:['isTrue(true)',"isTrue('true')",'isTrue(1)'] },
+
+ { title:'Сравнение двух значений',
+   desc:'<code>isSame(a, b)</code> возвращает <code>true</code>, если значения одинаковые.',
+   code:`function isSame(a, b) {
+  return a === b;
+}`,
+   demos:['isSame(true, true)','isSame(true, false)'] },
+
+ { title:'Исключающее «ИЛИ»',
+   desc:'<code>xor(a, b)</code> истинно, когда значения <b>разные</b>.',
+   code:`function xor(a, b) {
+  return a !== b;
+}`,
+   demos:['xor(true, false)','xor(true, true)','xor(false, false)'] },
+
+ { title:'Обратное значение',
+   desc:'<code>toggle(value)</code> возвращает противоположное булево значение.',
+   code:`function toggle(value) {
+  return !value;
+}`,
+   demos:['toggle(true)','toggle(false)'] }
+]},
+
+{ id:'objects', ico:'🧩', title:'Объекты', tasks:[
+ { title:'Проверка существования свойства',
+   desc:'<code>hasKey(obj, key)</code> проверяет, есть ли у объекта свойство <code>key</code>.',
+   code:`function hasKey(obj, key) {
+  return obj.hasOwnProperty(key);
+}`,
+   demos:["hasKey({ name: 'Анна', age: 20 }, 'age')","hasKey({ name: 'Анна', age: 20 }, 'city')"] },
+
+ { title:'Получение всех ключей',
+   desc:'<code>getKeys(obj)</code> возвращает строку со всеми ключами объекта через запятую.',
+   code:`function getKeys(obj) {
+  return Object.keys(obj).join(', ');
+}`,
+   demos:["getKeys({ name: 'Анна', age: 20, city: 'Минск' })","getKeys({ a: 1 })"] },
+
+ { title:'Сравнение двух объектов',
+   desc:'<code>isEqual(obj1, obj2)</code> возвращает <code>true</code>, если объекты идентичны по содержимому.',
+   code:`function isEqual(obj1, obj2) {
+  return JSON.stringify(obj1) === JSON.stringify(obj2);
+}`,
+   demos:['isEqual({ a: 1, b: 2 }, { a: 1, b: 2 })','isEqual({ a: 1 }, { a: 2 })'] },
+
+ { title:'Удаление свойства',
+   desc:'<code>removeKey(obj, key)</code> удаляет свойство <code>key</code> из объекта и возвращает объект.',
+   code:`function removeKey(obj, key) {
+  delete obj[key];
+  return obj;
+}`,
+   demos:["removeKey({ a: 1, b: 2, c: 3 }, 'b')","removeKey({ x: 10 }, 'x')"] },
+
+ { title:'Проверка значения свойства',
+   desc:'<code>isValueEqual(obj, key, value)</code> проверяет, равно ли значение свойства <code>key</code> значению <code>value</code>.',
+   code:`function isValueEqual(obj, key, value) {
+  return obj[key] === value;
+}`,
+   demos:["isValueEqual({ color: 'red' }, 'color', 'red')","isValueEqual({ color: 'red' }, 'color', 'blue')"] }
+]},
+
+{ id:'arrays', ico:'📚', title:'Массивы', tasks:[
+ { title:'Создание массива из чисел',
+   desc:'<code>createArray(start, end)</code> возвращает массив чисел от <code>start</code> до <code>end</code> включительно.',
+   code:`function createArray(start, end) {
+  const result = [];
+  for (let i = start; i <= end; i++) {
+    result.push(i);
+  }
+  return result;
+}`,
+   demos:['createArray(1, 5)','createArray(3, 8)'] },
+
+ { title:'Проверка элемента в массиве',
+   desc:'<code>contains(array, element)</code> проверяет, есть ли элемент в массиве.',
+   code:`function contains(array, element) {
+  return array.includes(element);
+}`,
+   demos:['contains([1, 2, 3], 2)',"contains(['a', 'b'], 'z')"] },
+
+ { title:'Длина массива',
+   desc:'<code>getLength(array)</code> возвращает количество элементов в массиве.',
+   code:`function getLength(array) {
+  return array.length;
+}`,
+   demos:['getLength([1, 2, 3, 4])','getLength([])'] },
+
+ { title:'Добавление элемента в конец',
+   desc:'<code>addToEnd(array, element)</code> добавляет элемент в конец и возвращает обновлённый массив.',
+   code:`function addToEnd(array, element) {
+  array.push(element);
+  return array;
+}`,
+   demos:['addToEnd([1, 2], 3)',"addToEnd(['роза'], 'пион')"] },
+
+ { title:'Последний элемент массива',
+   desc:'<code>getLastElement(array)</code> возвращает последний элемент массива.',
+   code:`function getLastElement(array) {
+  return array[array.length - 1];
+}`,
+   demos:['getLastElement([10, 20, 30])',"getLastElement(['a', 'b'])"] }
+]},
+
+{ id:'foreach', ico:'🔁', title:'Обработка с forEach', tasks:[
+ { title:'Вывод элементов в консоль',
+   desc:'<code>logElements(array)</code> выводит каждый элемент массива в консоль. Здесь вывод показан под вызовом.',
+   code:`function logElements(array) {
+  array.forEach(function (item) {
+    console.log(item);
+  });
+}`,
+   demos:["logElements(['роза', 'тюльпан', 'пион'])"] },
+
+ { title:'Сумма чисел массива',
+   desc:'<code>sumArray(array)</code> считает и возвращает сумму всех чисел.',
+   code:`function sumArray(array) {
+  let sum = 0;
+  array.forEach(function (num) {
+    sum += num;
+  });
+  return sum;
+}`,
+   demos:['sumArray([1, 2, 3, 4, 5])','sumArray([10, -3])'] },
+
+ { title:'Строки в верхнем регистре',
+   desc:'<code>toUpperCase(array)</code> выводит строки массива в верхнем регистре, сам массив не меняется.',
+   code:`function toUpperCase(array) {
+  array.forEach(function (str) {
+    console.log(str.toUpperCase());
+  });
+}`,
+   demos:["toUpperCase(['роза', 'пион', 'лилия'])"] },
+
+ { title:'Подсчёт отрицательных чисел',
+   desc:'<code>countNegatives(array)</code> возвращает количество отрицательных чисел.',
+   code:`function countNegatives(array) {
+  let count = 0;
+  array.forEach(function (num) {
+    if (num < 0) {
+      count++;
+    }
+  });
+  return count;
+}`,
+   demos:['countNegatives([-1, 2, -3, 4, -5])','countNegatives([1, 2, 3])'] },
+
+ { title:'Вывод чётных чисел',
+   desc:'<code>logEven(array)</code> выводит в консоль только чётные числа.',
+   code:`function logEven(array) {
+  array.forEach(function (num) {
+    if (num % 2 === 0) {
+      console.log(num);
+    }
+  });
+}`,
+   demos:['logEven([1, 2, 3, 4, 5, 6])'] }
+]},
+
+{ id:'map', ico:'🗺️', title:'Обработка с map', tasks:[
+ { title:'Квадраты чисел',
+   desc:'<code>squareNumbers(array)</code> возвращает новый массив с квадратами чисел.',
+   code:`function squareNumbers(array) {
+  return array.map(function (num) {
+    return num * num;
+  });
+}`,
+   demos:['squareNumbers([1, 2, 3, 4])','squareNumbers([-2, 5])'] },
+
+ { title:'Удвоение элементов',
+   desc:'<code>doubleElements(array)</code> возвращает массив, где каждый элемент умножен на 2.',
+   code:`function doubleElements(array) {
+  return array.map(function (num) {
+    return num * 2;
+  });
+}`,
+   demos:['doubleElements([5, 10, 15])','doubleElements([0.5, 1])'] },
+
+ { title:'Первые буквы строк',
+   desc:'<code>getFirstLetters(array)</code> принимает массив строк и возвращает массив их первых букв.',
+   code:`function getFirstLetters(array) {
+  return array.map(function (str) {
+    return str[0];
+  });
+}`,
+   demos:["getFirstLetters(['Роза', 'Тюльпан', 'Пион'])"] },
+
+ { title:'Добавление префикса',
+   desc:'<code>addPrefix(array, prefix)</code> возвращает массив строк с префиксом у каждого элемента.',
+   code:`function addPrefix(array, prefix) {
+  return array.map(function (str) {
+    return prefix + str;
+  });
+}`,
+   demos:["addPrefix(['роза', 'лилия'], 'Цветок: ')","addPrefix(['a', 'b'], '#')"] },
+
+ { title:'Числа в строки',
+   desc:'<code>numbersToStrings(array)</code> преобразует все числа массива в строки и возвращает новый массив.',
+   code:`function numbersToStrings(array) {
+  return array.map(function (num) {
+    return String(num);
+  });
+}`,
+   demos:['numbersToStrings([1, 2, 3])','numbersToStrings([10, 20])'] }
+]}
+];
+
+/* ================= ЗАПУСК КОДА ================= */
+function fmt(v){
+  if (typeof v === 'string') return JSON.stringify(v).replace(/^"|"$/g, "'");
+  if (v === undefined) return 'undefined';
+  if (typeof v === 'object') return JSON.stringify(v);
+  return String(v);
+}
+/* код карточки выполняется изолированно, поэтому две функции contains не конфликтуют */
+function run(code, expr){
+  const logs = [], orig = console.log;
+  console.log = (...a) => logs.push(a.map(x => typeof x === 'string' ? x : fmt(x)).join(' '));
+  let value, err;
+  try { value = new Function(code + '\nreturn (' + expr + ');')(); }
+  catch (e) { err = e.message; }
+  finally { console.log = orig; }
+  return { value, logs, err };
+}
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function highlight(code){
+  return esc(code)
+    .replace(/\b(function|return|const|let|if|for|else)\b/g,'<span class="k">$1</span>')
+    .replace(/\b(\d+)\b/g,'<span class="n">$1</span>')
+    .replace(/\b(push|map|forEach|includes|trim|toLowerCase|toUpperCase|join|keys|stringify|isInteger|hasOwnProperty|log|String)\b/g,'<span class="f">$1</span>');
+}
+function resultRow(code, expr){
+  const r = run(code, expr);
+  const row = document.createElement('div'); row.className = 'row';
+  const call = document.createElement('span'); call.className = 'call'; call.textContent = expr;
+  row.appendChild(call);
+  if (r.err){
+    const v = document.createElement('span'); v.className = 'val err'; v.textContent = '⚠ ' + r.err; row.append(arrow(), v);
+  } else {
+    if (r.value !== undefined || !r.logs.length){
+      const v = document.createElement('span'); v.className = 'val';
+      if (typeof r.value === 'boolean') v.classList.add(r.value ? 'bool-t' : 'bool-f');
+      v.textContent = fmt(r.value); row.append(arrow(), v);
+    }
+    r.logs.forEach(l => { const d = document.createElement('div'); d.className = 'log'; d.textContent = 'console.log → ' + l; row.appendChild(d); });
+  }
+  return row;
+}
+function arrow(){ const a = document.createElement('span'); a.className = 'arrow'; a.textContent = '→'; return a; }
+
+/* ================= ОТРИСОВКА ================= */
+const app = document.getElementById('app'), nav = document.getElementById('nav');
+let counter = 0;
+
+SECTIONS.forEach(sec => {
+  const a = document.createElement('a'); a.href = '#' + sec.id; a.textContent = sec.ico + ' ' + sec.title; nav.appendChild(a);
+
+  const s = document.createElement('section'); s.className = 'sec'; s.id = sec.id;
+  s.innerHTML = `<div class="sec-head"><div class="sec-ico">${sec.ico}</div><div><h2>${sec.title}</h2><small>${sec.tasks.length} задач</small></div></div>`;
+  const grid = document.createElement('div'); grid.className = 'grid';
+
+  sec.tasks.forEach(t => {
+    counter++;
+    const c = document.createElement('article'); c.className = 'card';
+    c.innerHTML = `
+      <div class="card-top"><div class="num">${String(counter).padStart(2,'0')}</div><h3>${t.title}</h3></div>
+      <p class="desc">${t.desc}</p>
+      <div class="code"><button class="copy" type="button">Копировать</button><pre>${highlight(t.code)}</pre></div>
+      <div class="res"></div>
+      <div class="try"><input type="text" spellcheck="false" value="${esc(t.demos[0]).replace(/"/g,'&quot;')}"><button type="button">Запустить</button><div class="try-out"></div></div>`;
+
+    const res = c.querySelector('.res');
+    t.demos.forEach(d => res.appendChild(resultRow(t.code, d)));
+
+    c.querySelector('.copy').onclick = e => {
+      navigator.clipboard && navigator.clipboard.writeText(t.code);
+      e.target.textContent = 'Скопировано ✓'; setTimeout(() => e.target.textContent = 'Копировать', 1500);
+    };
+    const input = c.querySelector('input'), out = c.querySelector('.try-out');
+    const go = () => {
+      const r = run(t.code, input.value);
+      out.textContent = r.err ? '⚠ ' + r.err : '→ ' + (r.value !== undefined || !r.logs.length ? fmt(r.value) : '') + (r.logs.length ? '   console: ' + r.logs.join(' | ') : '');
+    };
+    c.querySelector('.try button').onclick = go;
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+
+    grid.appendChild(c);
+  });
+  s.appendChild(grid); app.appendChild(s);
+});
+
+/* плавное появление карточек */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.card').forEach((c, i) => { c.style.transitionDelay = (i % 2) * 90 + 'ms'; io.observe(c); });
+</script>
+</body>
+</html>
